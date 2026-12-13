@@ -16,11 +16,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#12122a);--card:light-dark(#ffffff,#1c1c3a);--ink:light-dark(#17163a,#f1eefc);--mut:light-dark(#5c5a7a,#a9a6c8);--line:light-dark(#e4e0f0,#2e2d55);--ind:#3b2fb8;--h0:#0f9b8e;--h1:#c2185b;--h2:#d49b0a;--h3:#1f9d55}
+[hidden]{display:none!important}
+.rules a{color:inherit;font-weight:600}
+#toast:empty{visibility:hidden}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 .top{color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 78px max(5vw,16px,env(safe-area-inset-left));background:radial-gradient(circle at 88% 18%,#ffffff1f 0 46px,transparent 47px),radial-gradient(circle at 74% 70%,#ffffff14 0 30px,transparent 31px),radial-gradient(circle at 12% 110%,#ffd34d33 0 90px,transparent 91px),linear-gradient(135deg,#2a1f9e,#3b2fb8 45%,#6a2fb8)}
-.top .bar1{display:flex;justify-content:flex-end;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.top .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.gear{color:#fff;text-decoration:none;background:#ffffff22;border-radius:999px;padding:8px 12px;letter-spacing:.04em;font-size:12px}.gear:focus-visible{outline:3px solid #ffd34d}
+.setp{max-width:720px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) max(3vw,12px) 40px;display:grid;gap:16px}
+.sbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}.sbar h2{margin:0}
+.back{color:var(--ink);text-decoration:none;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top p{margin:0}
 main{max-width:1180px;margin:-60px auto 40px;padding:0 max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
@@ -104,7 +111,7 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </head>
 <body>
 <header class="top">
-<h1 id="title" class="vh">Stamps</h1><div class="bar1"><p id="date"></p></div>
+<h1 id="title" class="vh">Stamps</h1><div class="bar1"><a href="#settings" class="gear" aria-label="Settings">⚙︎ Settings</a><p id="date"></p></div>
 <div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><small id="petX"></small></div></div>
 <div class="hud" id="hud"></div>
 </header>
@@ -118,10 +125,6 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div id="lvls" class="lvls"></div>
 <h2 style="margin-top:24px">Badges <small id="bdC" style="font:600 14px Inter,sans-serif;color:var(--mut)"></small></h2>
 <ul class="bd" id="bd"></ul>
-<h2 style="margin-top:24px">My habits</h2>
-<ul class="hl" id="hl"></ul>
-<button class="btn" id="addH" type="button" style="border-color:var(--ind);color:var(--ink)">+ Add a habit</button>
-<details id="retW" style="margin-top:14px"><summary>Retired habits</summary><ul class="hl" id="retL"></ul></details>
 <div class="score">
 <div><strong id="sToday">0/4</strong>today</div>
 <div><strong id="sStreak">0</strong><span id="sStreakL">day streak</span></div>
@@ -138,7 +141,30 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="r" id="pick" style="border-color:var(--h1)"></div>
 <form id="wf" class="wf"><input class="tx" id="wt" placeholder="Something I want" aria-label="Wish"><input class="tx" id="wp" type="number" inputmode="numeric" min="1" step="1" placeholder="€ about" aria-label="Rough price in euros"><button class="btn" type="submit">Add</button></form>
 <ul id="wl" class="wl"></ul>
-<ul class="rules">
+</aside>
+</main>
+<div id="set" class="setp" hidden>
+<div class="sbar"><a href="#" class="back" aria-label="Back">← Back</a><h2>Settings</h2></div>
+<section class="panel"><h2>My habits</h2>
+<ul class="hl" id="hl"></ul>
+<button class="btn" id="addH" type="button" style="border-color:var(--ind);color:var(--ink)">+ Add a habit</button>
+<details id="retW" style="margin-top:14px"><summary>Retired habits</summary><ul class="hl" id="retL"></ul></details>
+</section>
+<section class="panel"><h2>Claude morning plan</h2>
+<p class="rules" style="padding:0;margin:0">Each morning Claude sends you today's habits. The app shares your habit list, levels and times with it (not your wishes or stamps) through your GitHub repo.</p>
+<div id="ghOff"><p class="rules" style="padding:0;margin:8px 0 0"><b>Not connected.</b> It needs a GitHub key, made once:</p>
+<ol class="rules" style="margin-top:6px"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › new fine-grained token</a>.</li><li>Name it "Stamps app", Expiration "No expiration" (or 1 year).</li><li>Repository access › Only select repositories › <b>her-habits-and-more</b>.</li><li>Permissions › Repository permissions › <b>Contents › Read and write</b>.</li><li>Generate token, copy it, paste it here.</li></ol>
+<label class="rules" style="padding:0;display:grid;gap:4px;margin-top:8px">Paste the token<input class="tx" id="ghT" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn pri" id="ghC" type="button">Connect</button></div>
+<div id="ghOn" hidden><button class="btn" id="ghS" type="button">Sync now</button> <button class="btn" id="ghX" type="button">Disconnect</button></div>
+<p id="ghM" role="status" class="rules" style="padding:0"></p>
+</section><section class="panel"><h2>Backup</h2>
+<p class="rules" style="padding:0;margin:0">Your stamps live only on this device. Save a backup now and then, and load it on a new phone.</p>
+<div class="bk"><button class="btn" id="exp" type="button">Save backup</button><button class="btn" id="imp" type="button">Load backup</button></div>
+<input type="file" id="impF" accept="application/json,.json" hidden>
+<p id="msg" role="status"></p>
+<button class="btn" id="reset" type="button">Clear today</button>
+</section>
+<section class="panel"><h2>How it works</h2><ul class="rules">
 <li>Milestones in a row: 7 days (wish up to €40), 14 (€100), 21 (€150), 1 month (€250), 3 months (€500), 6 months (€1,000), 12 months (dream wish). After 1 month, every extra 7 days earns a small wish too.</li>
 <li>Only the days you plan a habit for count. Unplanned days don't break a run.</li>
 <li>7 planned days in a row moves a habit up a level. Break the run and it drops one level.</li>
@@ -147,21 +173,8 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <li>No food treats; they fight the health and no-sugar goals.</li>
 <li>Reward names are examples; tap to make them yours.</li>
 </ul>
-<h2 style="margin-top:22px">Claude morning plan</h2>
-<p class="rules" style="padding:0;margin:0">Each morning Claude sends you today's habits. The app shares your habit list, levels and times with it (not your wishes or stamps) through your GitHub repo.</p>
-<div id="ghOff"><p class="rules" style="padding:0;margin:8px 0 0"><b>Not connected.</b> It needs a GitHub key, made once:</p>
-<ol class="rules" style="margin-top:6px"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › new fine-grained token</a>.</li><li>Name it "Stamps app", Expiration "No expiration" (or 1 year).</li><li>Repository access › Only select repositories › <b>her-habits-and-more</b>.</li><li>Permissions › Repository permissions › <b>Contents › Read and write</b>.</li><li>Generate token, copy it, paste it here.</li></ol>
-<label class="rules" style="padding:0;display:grid;gap:4px;margin-top:8px">Paste the token<input class="tx" id="ghT" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn pri" id="ghC" type="button">Connect</button></div>
-<div id="ghOn" hidden><button class="btn" id="ghS" type="button">Sync now</button> <button class="btn" id="ghX" type="button">Disconnect</button></div>
-<p id="ghM" role="status" class="rules" style="padding:0"></p>
-<h2 style="margin-top:22px">Backup</h2>
-<p class="rules" style="padding:0;margin:0">Your stamps live only on this device. Save a backup now and then, and load it on a new phone.</p>
-<div class="bk"><button class="btn" id="exp" type="button">Save backup</button><button class="btn" id="imp" type="button">Load backup</button></div>
-<input type="file" id="impF" accept="application/json,.json" hidden>
-<p id="msg" role="status"></p>
-<button class="btn" id="reset" type="button">Clear today</button>
-</aside>
-</main>
+</section>
+</div>
 <dialog id="dlg"><form id="hf" method="dialog">
 <h2 id="hfT">Add a habit</h2>
 <label>Name<input class="tx" id="fN" required maxlength="30" placeholder="e.g. Read"></label>

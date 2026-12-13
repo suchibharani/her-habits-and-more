@@ -128,6 +128,9 @@ IF.addEventListener("change",async()=>{const f=IF.files[0];IF.value="";if(!f)ret
 if(!confirm("Replace everything on this device with the backup?"))return;S=migrate(v);S.seeded=S.v3=1;save();render();M.textContent="Backup loaded."}catch(e){M.textContent="That file isn't a stamps backup."}});
 const tick=()=>{const n=new Date();if(key(n)!==tk){now=n;tk=key(n);off=0;render()}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});setInterval(tick,6e4);
+const route=()=>{const on=location.hash==="#settings";$("set").hidden=!on;document.querySelector("header").hidden=on;document.querySelector("main").hidden=on;scrollTo(0,0)};
+addEventListener("hashchange",route);route();
+document.querySelector("#set .back").addEventListener("click",e=>{e.preventDefault();if(history.length>1&&location.hash==="#settings")history.back();else location.hash=""});
 window.Stamps={get S(){return S},get tk(){return tk},save,render,H,lvl,walk,due,live,dowTxt,got,startKey,key,parse,need};
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
