@@ -43,10 +43,10 @@ function openChest(){const S=X.S,k=X.tk;if(!perfect(k)||(S.chest&&S.chest[k]))re
 function render(){const S=X.S,k=X.tk,q=eff(k),qd=questDone(q),w=week(monday(k));
   const chestReady=perfect(k)&&!(S.chest&&S.chest[k]),opened=S.chest&&S.chest[k];
   $("quests").innerHTML=
-   (q?`<div class="qc${qd?" done":""}"><span class="qi">${qd?"✅":"🎯"}</span><div><small>Bonus quest · +${q.xp} XP</small><b>${q.txt}</b></div></div>`:"")+
-   `<div class="qc"><span class="qi">🗓️</span><div style="flex:1"><small>Weekly challenge · +100 XP${w.done>=w.goal?" · done!":""}</small><b>${Math.min(w.done,w.goal)} / ${w.goal} stamps this week</b><div class="bar" style="margin-top:6px"><span style="width:${Math.min(100,w.done/w.goal*100)}%;background:var(--ind)"></span></div></div></div>`+
-   (chestReady?`<button type="button" class="qc chest" id="chestB"><span class="qi">🎁</span><div><small>Perfect day reward</small><b>Open your mystery chest!</b></div></button>`:
-    opened?`<div class="qc done"><span class="qi">🎁</span><div><small>Today's chest</small><b>+${opened.xp} XP${opened.shield?" and a 🛡️ streak shield":""}</b></div></div>`:
-    `<div class="qc dim"><span class="qi">🔒</span><div><small>Mystery chest</small><b>Get every planned stamp to unlock it</b></div></div>`)}
+   (q?`<div class="qc${qd?" done":""}"><span class="qi">${Icon(qd?"check":"target")}</span><div><small>Bonus quest · +${q.xp} XP</small><b>${q.txt}</b></div></div>`:"")+
+   `<div class="qc"><span class="qi">${Icon("calendar")}</span><div style="flex:1"><small>Weekly challenge · +100 XP${w.done>=w.goal?" · done!":""}</small><b>${Math.min(w.done,w.goal)} / ${w.goal} stamps this week</b><div class="bar" style="margin-top:6px"><span style="width:${Math.min(100,w.done/w.goal*100)}%;background:var(--ind)"></span></div></div></div>`+
+   (chestReady?`<button type="button" class="qc chest" id="chestB"><span class="qi">${Icon("chest")}</span><div><small>Perfect day reward</small><b>Open your mystery chest!</b></div></button>`:
+    opened?`<div class="qc done"><span class="qi">${Icon("chest")}</span><div><small>Today's chest</small><b>+${opened.xp} XP${opened.shield?" and a streak shield":""}</b></div></div>`:
+    `<div class="qc dim"><span class="qi">${Icon("lock")}</span><div><small>Mystery chest</small><b>Get every planned stamp to unlock it</b></div></div>`)}
 return{xp,render,hearts,openChest,autoShield,quest,questDone};
 })();

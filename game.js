@@ -15,11 +15,11 @@ function stats(){const S=X.S,tk=X.tk;let stamps=0,perfect=0,ups=0,bestRun=0,perf
   let lv=1,rest=xp;while(rest>=need(lv)){rest-=need(lv);lv++}
   return{stamps,perfect,ups,bestRun,bestPerf,wishes,sug,xp,lv,rest,next:need(lv),habits:S.habits.length,retired:S.habits.filter(h=>h.ret).length}}
 const BADGES=[
- ["🌱","First stamp",s=>s.stamps>=1],["⭐","Perfect day",s=>s.perfect>=1],["🔥","3 in a row",s=>s.bestRun>=3],
- ["🗓️","7 in a row",s=>s.bestRun>=7],["🏅","Level up",s=>s.ups>=1],["🌟","3 perfect days in a row",s=>s.bestPerf>=3],
- ["🍃","10 days sugar-free",s=>s.sug>=10],["💯","100 stamps",s=>s.stamps>=100],["🎁","First wish claimed",s=>s.wishes>=1],
- ["🧩","New habit",s=>s.habits>4],["🌙","21 in a row",s=>s.bestRun>=21],["🏆","30 days sugar-free",s=>s.sug>=30],
- ["👑","Player level 10",s=>s.lv>=10],["💎","90 in a row",s=>s.bestRun>=90]];
+ [["sprout","#1f9d55"],"First stamp",s=>s.stamps>=1],[["star","#d49b0a"],"Perfect day",s=>s.perfect>=1],[["flame","#e0621b"],"3 in a row",s=>s.bestRun>=3],
+ [["calendar","#2f6fde"],"7 in a row",s=>s.bestRun>=7],[["medal","#c2185b"],"Level up",s=>s.ups>=1],[["sparkles","#d49b0a"],"3 perfect days in a row",s=>s.bestPerf>=3],
+ [["leaf","#1f9d55"],"10 days sugar-free",s=>s.sug>=10],[["hundred","#3b2fb8"],"100 stamps",s=>s.stamps>=100],[["gift","#c2185b"],"First wish claimed",s=>s.wishes>=1],
+ [["puzzle","#0e8fb0"],"New habit",s=>s.habits>4],[["moon","#8b4fd8"],"21 in a row",s=>s.bestRun>=21],[["trophy","#d49b0a"],"30 days sugar-free",s=>s.sug>=30],
+ [["crown","#d49b0a"],"Player level 10",s=>s.lv>=10],[["gem","#0e8fb0"],"90 in a row",s=>s.bestRun>=90]];
 const seenK="stamps-badges";let seen=null,last=null;
 const T=$("toast");let tt;
 const Q=[];function toast(m){Q.push(m);if(Q.length===1)nextT()}
@@ -37,28 +37,28 @@ function draw(){const s=stats();
   const p=Math.round(s.rest/s.next*100),title=TITLES[Math.min(TITLES.length-1,Math.floor((s.lv-1)/2))];
   const dueT=X.live().filter(h=>X.due(h,X.tk)),left=dueT.filter(h=>!X.got(X.tk,h)).length;
   const hrt=Quests.hearts();const mood=!dueT.length?"rest":left===dueT.length?(hrt<=2?"sad":"sleepy"):left?"some":"joy";
-  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML="❤️".repeat(hrt)+"<span>"+"🤍".repeat(5-hrt)+"</span>";$("hearts").setAttribute("aria-label",hrt+" of 5 hearts");
+  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML=Icon("heart").repeat(hrt)+'<span class="off">'+Icon("heart").repeat(5-hrt)+"</span>";$("hearts").setAttribute("aria-label",hrt+" of 5 hearts");
   if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=(left&&new Date().getHours()>=18)?`${left} to go and the day is nearly done. Quick one now?`:Pet.say(mood);
   $("pet").innerHTML=Pet.svg(s.lv,moodK)+`<b class="pl">${s.lv}</b>`;$("petN").textContent=pn;
   $("evo").innerHTML=Pet.STAGES.map(([l,n],i)=>{const nx2=Pet.STAGES[i+1],cur=s.lv>=l&&(!nx2||s.lv<nx2[0]),lock=s.lv<l;return`<li class="${lock?"lock":""}${cur?" cur":""}"><div class="pic">${Pet.svg(l,lock?"some":"joy")}</div><b>${lock?"???":n}</b>Level ${l}${cur?"<br>you are here":""}</li>`}).join("");
   const nx=Pet.next(s.lv);$("petX").textContent=nx?"Next look at "+nx:"Fully grown!";
   $("hud").innerHTML=`<div class="xp"><b>Level ${s.lv} · ${title}</b><div class="xpb"><span style="width:${p}%"></span></div><small>${s.rest} / ${s.next} XP to level ${s.lv+1}</small></div>`+
-    `<div class="chips"><span class="chip">🔥 ${$("sStreak").textContent} day streak</span><span class="chip" title="Streak shields: each one saves your streak on a missed day">🛡️ ${X.S.shields||0}</span><span class="chip">${left?`🎯 ${left} to a perfect day`:dueT.length?"⭐ Perfect day!":"😌 Rest day"}</span></div>`;
+    `<div class="chips"><span class="chip">${Icon("flame")} ${$("sStreak").textContent} day streak</span><span class="chip" title="Streak shields: each one saves your streak on a missed day">${Icon("shield")} ${X.S.shields||0}<span class="vh"> streak shields</span></span><span class="chip">${left?`${Icon("target")} ${left} to a perfect day`:dueT.length?Icon("star")+" Perfect day!":Icon("moon")+" Rest day"}</span></div>`;
   const got=BADGES.map(b=>b[2](s));$("bdC").textContent=got.filter(Boolean).length+" / "+BADGES.length;
-  $("bd").innerHTML=BADGES.map((b,i)=>`<li class="${got[i]?"on":""}" title="${b[1]}"><i>${b[0]}</i>${b[1]}</li>`).join("");
+  $("bd").innerHTML=BADGES.map((b,i)=>`<li class="${got[i]?"on":""}" title="${b[1]}"><i>${Icon(b[0][0],b[0][1])}</i>${b[1]}${got[i]?"":'<span class="vh"> (locked)</span>'}</li>`).join("");
   // Toasts and effects only for changes made now, never on first load.
   if(seen===null){try{seen=new Set(JSON.parse(localStorage.getItem(seenK))||[])}catch(e){seen=new Set()}const first=!seen.size;BADGES.forEach((b,i)=>{if(got[i]&&first)seen.add(b[1])})}
   const fresh=BADGES.filter((b,i)=>got[i]&&!seen.has(b[1]));fresh.forEach(b=>seen.add(b[1]));localStorage.setItem(seenK,JSON.stringify([...seen]));
   if(last&&pend){const d=s.xp-last.xp;
     if(pend.on){const el=document.querySelector(`.hb[data-h="${pend.id}"]`);el&&el.classList.add("pop");buzz(30)}
     if(d)floatXP(pend.x,pend.y,d);
-    if(pend.on&&dueT.length&&!left){confetti();buzz([40,60,40]);toast("⭐ Perfect day! +"+XP.perfect+" bonus XP")}
-    if(s.lv>last.lv){confetti();toast("🎉 Level "+s.lv+": "+title+"!")}}
-  if(last&&fresh.length){confetti();toast("🏅 Badge unlocked: "+fresh.map(b=>b[0]+" "+b[1]).join(", "))}
+    if(pend.on&&dueT.length&&!left){confetti();buzz([40,60,40]);toast("Perfect day! +"+XP.perfect+" bonus XP")}
+    if(s.lv>last.lv){confetti();toast("Level up! Level "+s.lv+": "+title+"!")}}
+  if(last&&fresh.length){confetti();toast("Badge unlocked: "+fresh.map(b=>b[1]).join(", "))}
   pend=null;s.mood=mood;last=s}
 $("pet").addEventListener("click",()=>{const e=$("pet");e.classList.remove("hop");void e.offsetWidth;e.classList.add("hop");$("say").textContent=Pet.say(last&&last.mood||"some");buzz(15)});
 $("petN").addEventListener("click",()=>{const n=prompt("Name your character",X.S.pet||"Pip");if(n&&n.trim()){X.S.pet=n.trim().slice(0,16);X.save();draw()}});
-document.body.addEventListener("click",e=>{if(!e.target.closest("#chestB"))return;const pr=Quests.openChest();if(!pr)return;X.render();confetti();buzz([30,50,30,50,80]);toast(pr.xp>=100?"💎 Jackpot! +100 XP":"🎁 +"+pr.xp+" XP"+(pr.shield?" and a 🛡️ streak shield!":""))});
-const sh=Quests.autoShield();if(sh)setTimeout(()=>{X.render();toast("🛡️ A shield saved your streak for yesterday!")},800);
+document.body.addEventListener("click",e=>{if(!e.target.closest("#chestB"))return;const pr=Quests.openChest();if(!pr)return;X.render();confetti();buzz([30,50,30,50,80]);toast(pr.xp>=100?"Jackpot! +100 XP":"Chest: +"+pr.xp+" XP"+(pr.shield?" and a streak shield!":""))});
+const sh=Quests.autoShield();if(sh)setTimeout(()=>{X.render();toast("A shield saved your streak for yesterday!")},800);
 addEventListener("stamps:render",draw);draw();
 }
