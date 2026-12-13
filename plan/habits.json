@@ -1,12 +1,87 @@
 {
   "updated": "2026-12-13",
-  "note": "Starter list. The app replaces this file with your real habits and levels once you connect it.",
   "timezone": "Europe/Berlin",
   "habits": [
-    {"name": "Move", "days": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], "time": null, "minutes": null, "level": 1, "levels": 4, "goal": "10 min: walk, yoga or Pilates", "nextGoal": "20 min: walk, yoga or Pilates", "currentRunDays": 0, "daysToNextLevel": 7},
-    {"name": "German", "days": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], "time": null, "minutes": null, "level": 1, "levels": 4, "goal": "5 Babbel Review cards", "nextGoal": "10 min Babbel", "currentRunDays": 0, "daysToNextLevel": 7},
-    {"name": "AI", "days": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], "time": null, "minutes": null, "level": 1, "levels": 4, "goal": "Run the Academy script once", "nextGoal": "20 min Academy lesson", "currentRunDays": 0, "daysToNextLevel": 7},
-    {"name": "No sugar", "days": ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], "time": null, "minutes": null, "level": 1, "levels": 1, "goal": "No added sugar all day", "nextGoal": null, "currentRunDays": 12, "daysToNextLevel": null}
+    {
+      "name": "Move",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "time": null,
+      "minutes": null,
+      "level": 1,
+      "levels": 4,
+      "goal": "10 min: walk, yoga or Pilates",
+      "nextGoal": "20 min: walk, yoga or Pilates",
+      "currentRunDays": 0,
+      "daysToNextLevel": 7
+    },
+    {
+      "name": "German",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "time": null,
+      "minutes": null,
+      "level": 1,
+      "levels": 4,
+      "goal": "5 Babbel Review cards",
+      "nextGoal": "10 min Babbel",
+      "currentRunDays": 0,
+      "daysToNextLevel": 7
+    },
+    {
+      "name": "AI",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "time": null,
+      "minutes": null,
+      "level": 1,
+      "levels": 4,
+      "goal": "Run the Academy script once",
+      "nextGoal": "20 min Academy lesson",
+      "currentRunDays": 0,
+      "daysToNextLevel": 7
+    },
+    {
+      "name": "No sugar",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "time": null,
+      "minutes": null,
+      "level": 1,
+      "levels": 1,
+      "goal": "No added sugar all day",
+      "nextGoal": null,
+      "currentRunDays": 13,
+      "daysToNextLevel": null
+    }
   ],
   "retired": []
 }
