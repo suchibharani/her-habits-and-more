@@ -19,9 +19,10 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-.top{background:var(--ind);color:#fff;padding:calc(28px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 84px max(5vw,16px,env(safe-area-inset-left))}
-.top h1{font:800 clamp(30px,4.5vw,46px)/1.05 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.top p{margin:0;opacity:.85}
+.top{color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 78px max(5vw,16px,env(safe-area-inset-left));background:radial-gradient(circle at 88% 18%,#ffffff1f 0 46px,transparent 47px),radial-gradient(circle at 74% 70%,#ffffff14 0 30px,transparent 31px),radial-gradient(circle at 12% 110%,#ffd34d33 0 90px,transparent 91px),linear-gradient(135deg,#2a1f9e,#3b2fb8 45%,#6a2fb8)}
+.top .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.top h1{font:800 13px/1 Inter,sans-serif;letter-spacing:.08em;margin:0;text-transform:uppercase}
+.top p{margin:0}
 main{max-width:1180px;margin:-60px auto 40px;padding:0 max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.panel{padding:18px 14px}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
@@ -69,11 +70,11 @@ dialog{border:0;border-radius:18px;padding:22px;background:var(--card);color:var
 textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;margin-bottom:4px}
 .dw{display:flex;gap:4px;flex-wrap:wrap}.dw label{display:block!important}.dw input{position:absolute;opacity:0}.dw span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;cursor:pointer}.dw input:checked+span{background:var(--ind);border-color:var(--ind);color:#fff}.dw input:focus-visible+span{outline:3px solid var(--ind);outline-offset:2px}
 .fa{display:flex;gap:8px;justify-content:flex-end}.fa .btn{margin:0}.btn.pri{background:var(--ind);border-color:var(--ind);color:#fff}
-.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.lvb{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:conic-gradient(#ffd34d calc(var(--p)*1%),#ffffff33 0);flex:none}
-.lvb b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ind);font:800 20px/1 Sora,sans-serif}
-.hud .xp{flex:1;min-width:150px}.hud .xp b{font:700 15px Sora,sans-serif;display:block}.hud .xp small{opacity:.85;font-size:13px}
-.xpb{height:8px;border-radius:4px;background:#ffffff33;margin:4px 0;overflow:hidden}.xpb span{display:block;height:100%;background:#ffd34d;transition:width .6s}
+.hud{display:flex;gap:12px 14px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.lvb{display:grid;place-items:center;width:72px;height:72px;box-shadow:0 0 0 4px #ffffff14;border-radius:50%;background:conic-gradient(#ffd34d calc(var(--p)*1%),#ffffff33 0);flex:none}
+.lvb b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#2a1f9e;font:800 26px/1 Sora,sans-serif}
+.hud .xp{flex:1;min-width:150px}.hud .xp b{font:800 22px/1.15 Sora,sans-serif;display:block;letter-spacing:-.01em}.hud .xp small{opacity:.85;font-size:13px}.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.xpb{height:10px;border-radius:4px;background:#ffffff33;margin:4px 0;overflow:hidden}.xpb span{display:block;height:100%;background:#ffd34d;transition:width .6s}
 .chip{background:#ffffff22;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
 .bd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));gap:8px}
 .bd li{text-align:center;font-size:12px;line-height:1.25;color:var(--mut);border:1.5px solid var(--line);border-radius:12px;padding:8px 4px}
@@ -92,8 +93,7 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </head>
 <body>
 <header class="top">
-<h1 id="title">Four stamps a day</h1>
-<p id="date"></p>
+<div class="bar1"><h1 id="title">Four stamps a day</h1><p id="date"></p></div>
 <div class="hud" id="hud"></div>
 </header>
 <main>

@@ -52,7 +52,7 @@ function render(){
 const hs=live(),n=hs.length;
 $("title").textContent=(WORDS[n]||n)+" stamp"+(n===1?"":"s")+" a day";
 document.title=$("title").textContent;
-$("date").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · tick each one as you finish it";
+$("date").textContent=now.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});
 const lv=new Map(S.habits.map(h=>[h.id,lvl(h)]));
 T.innerHTML=hs.length?hs.map(h=>{const l=lv.get(h.id),on=got(tk,h),dd=due(h,tk);return`<button type="button" class="hb${on?" on":""}" data-h="${h.id}" style="--c:${h.c}${dd?"":";opacity:.7"}" aria-pressed="${on}"><span class="st">${on?"✓":""}</span><span><b>${esc(h.n)}${h.L.length>1?` · Level ${l.L+1}`:""}</b><small>${dd?"":"Not planned today · "}${esc(h.L[l.L])}${h.L.length>1&&l.L<h.L.length-1?` · ${l.run%7}/7 days to Level ${l.L+2}`:""}${h.tm?` · ${h.tm}`:""}</small></span></button>`}).join(""):'<p>No habits yet. Add one below.</p>';
 const ds=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i-off*7);ds.push(d)}
