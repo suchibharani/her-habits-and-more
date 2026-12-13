@@ -61,12 +61,20 @@ input.tx{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid
 .btn{margin-top:14px;font:600 14px Inter,sans-serif;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:10px 14px;cursor:pointer;min-height:44px}
 .bk{display:flex;gap:8px;flex-wrap:wrap}.bk .btn{flex:1}
 #msg{font-size:14px;color:var(--mut);margin:8px 0 0;min-height:1.2em}
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:6px}.hl li{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:6px 8px 6px 12px}.hl li span{flex:1}.hl li small{display:block;color:var(--mut);font-size:13px}.hl .btn{margin:0;min-height:40px;padding:6px 10px}
+summary{cursor:pointer;color:var(--mut);font-weight:600;font-size:14px;min-height:32px}
+.cell.off i{border-style:dotted;opacity:.6}.cell[disabled]{visibility:hidden}
+dialog{border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink);width:min(440px,94vw);max-height:90dvh}dialog::backdrop{background:#0008}
+#hf{display:grid;gap:12px}#hf label{display:grid;gap:2px;font-weight:600;font-size:14px}#hf small{font-weight:400;color:var(--mut)}#hf h2{margin:0}
+textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;margin-bottom:4px}
+.dw{display:flex;gap:4px;flex-wrap:wrap}.dw label{display:block!important}.dw input{position:absolute;opacity:0}.dw span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;cursor:pointer}.dw input:checked+span{background:var(--ind);border-color:var(--ind);color:#fff}.dw input:focus-visible+span{outline:3px solid var(--ind);outline-offset:2px}
+.fa{display:flex;gap:8px;justify-content:flex-end}.fa .btn{margin:0}.btn.pri{background:var(--ind);border-color:var(--ind);color:#fff}
 @media(prefers-reduced-motion:reduce){.bar span{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Four stamps a day</h1>
+<h1 id="title">Four stamps a day</h1>
 <p id="date"></p>
 </header>
 <main>
@@ -77,10 +85,14 @@ input.tx{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid
 <div class="grid" id="grid"></div>
 <h2 style="margin-top:24px">Levels</h2>
 <div id="lvls" class="lvls"></div>
+<h2 style="margin-top:24px">My habits</h2>
+<ul class="hl" id="hl"></ul>
+<button class="btn" id="addH" type="button" style="border-color:var(--ind);color:var(--ink)">+ Add a habit</button>
+<details id="retW" style="margin-top:14px"><summary>Retired habits</summary><ul class="hl" id="retL"></ul></details>
 <div class="score">
 <div><strong id="sToday">0/4</strong>today</div>
-<div><strong id="sStreak">0</strong>day streak (3+ of 4)</div>
-<div><strong id="sSug">0</strong>days sugar-free (since 1 Dec)</div>
+<div><strong id="sStreak">0</strong><span id="sStreakL">day streak</span></div>
+<div id="sSugW"><strong id="sSug">0</strong>days sugar-free</div>
 <div><strong id="sTotal">0</strong>stamps logged</div>
 </div>
 </section>
@@ -95,7 +107,8 @@ input.tx{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid
 <ul id="wl" class="wl"></ul>
 <ul class="rules">
 <li>Milestones in a row: 7 days (wish up to €40), 14 (€100), 21 (€150), 1 month (€250), 3 months (€500), 6 months (€1,000), 12 months (dream wish). After 1 month, every extra 7 days earns a small wish too.</li>
-<li>7 days in a row moves a habit up a level. Break the run and it drops one level.</li>
+<li>Only the days you plan a habit for count. Unplanned days don't break a run.</li>
+<li>7 planned days in a row moves a habit up a level. Break the run and it drops one level.</li>
 <li>Forgot a day? Tap its circle in the week grid to stamp it.</li>
 <li>No log, no reward. Missed it? The reward is just gone, no punishment.</li>
 <li>No food treats; they fight the health and no-sugar goals.</li>
@@ -109,87 +122,15 @@ input.tx{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border:1px solid
 <button class="btn" id="reset" type="button">Clear today</button>
 </aside>
 </main>
-<script>
-{
-const H=[{n:"Move",c:"--h0",L:["10 min: walk, yoga or Pilates","20 min: walk, yoga or Pilates","30 min + strength 2×/week","8k steps or 30 min every day"]},
-{n:"German",c:"--h1",L:["5 Babbel Review cards","10 min Babbel","1 full Babbel lesson","Lesson + 5 min speaking aloud"]},
-{n:"AI",c:"--h2",L:["Run the Academy script once","20 min Academy lesson","Build one small feature","45 min small project (e.g. RAG over one PDF)"]},
-{n:"No sugar",c:"--h3",L:["No added sugar all day"]}];
-const K="habitcard1";
-let S={days:{},rw:["An episode of my show, guilt-free","A small wish from my list","A treat I pick in advance"]};
-try{const v=JSON.parse(localStorage.getItem(K));if(v)S=Object.assign(S,v)}catch(e){}
-if(!S.v2){S.v2=1}
-if(!S.v4){S.rw[1]="A small wish from my list";S.v4=1}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-let now=new Date(),tk=key(now);
-let off=0;
-const day=k=>S.days[k]||[0,0,0,0];
-if(!S.seeded){for(let d=new Date(2026,11,1);key(d)<tk;d.setDate(d.getDate()+1)){const t=day(key(d)).slice();t[3]=1;S.days[key(d)]=t}S.seeded=1;save()}
-if(!S.v3){const t=day("2026-12-09").slice();t[1]=1;S.days["2026-12-09"]=t;S.v3=1;save()}
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-const sf=()=>{let n=0,d=new Date(now);if(!day(key(d))[3])d.setDate(d.getDate()-1);while(day(key(d))[3]){n++;d.setDate(d.getDate()-1)}return n};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const T=document.getElementById("today"),G=document.getElementById("grid"),R=document.getElementById("rw");
-const sum=a=>a.reduce((x,y)=>x+y,0);
-function streak(){let n=0,d=new Date(now);if(sum(day(key(d)))<3)d.setDate(d.getDate()-1);while(sum(day(key(d)))>=3){n++;d.setDate(d.getDate()-1)}return n}
-function lvl(i){const ks=Object.keys(S.days).sort();let L=0,run=0;if(!ks.length)return{L,run};const max=H[i].L.length-1;
-for(let d=new Date(ks[0]+"T12:00");key(d)<=tk;d.setDate(d.getDate()+1)){const k=key(d);if(day(k)[i]){run++;if(run%7===0&&L<max)L++}else if(k<tk){if(run>0||L>0)L=Math.max(0,L-(run>0?1:0));run=0}}return{L,run}}
-function render(){
-document.getElementById("date").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · tick each one as you finish it";
-const t=day(tk),lv=H.map((h,i)=>lvl(i));
-T.innerHTML=H.map((h,i)=>`<button type="button" class="hb${t[i]?" on":""}" data-i="${i}" style="--c:var(${h.c})" aria-pressed="${!!t[i]}"><span class="st">${t[i]?"✓":""}</span><span><b>${h.n}${h.L.length>1?` · Level ${lv[i].L+1}`:""}</b><small>${h.L[lv[i].L]}${h.L.length>1&&lv[i].L<h.L.length-1?` · ${lv[i].run%7}/7 days to Level ${lv[i].L+2}`:""}</small></span></button>`).join("");
-const ds=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i-off*7);ds.push(d)}
-const f2=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});document.getElementById("wkL").textContent=f2(ds[0])+" – "+f2(ds[6]);document.getElementById("next").disabled=off===0;
-let g="<span></span>"+ds.map(d=>`<span class="d${key(d)===tk?" now":""}">${d.toLocaleDateString("en-GB",{weekday:"short"}).slice(0,2)}<br>${d.getDate()}</span>`).join("");
-H.forEach((h,i)=>{g+=`<span class="n">${h.n}</span>`;ds.forEach((d,j)=>{const f=day(key(d))[i],p=j>0&&day(key(ds[j-1]))[i];g+=`<button type="button" class="cell${f?" f":""}${f&&p?" j":""}" data-k="${key(d)}" data-i="${i}" aria-label="${h.n} ${key(d)}" aria-pressed="${!!f}" style="--c:var(${h.c})"><i></i></button>`})});
-G.innerHTML=g;
-document.getElementById("lvls").innerHTML=H.filter(h=>h.L.length>1).map((h,i)=>`<div class="lv" style="--c:var(${h.c})"><h3>${h.n}</h3><ol>${h.L.map((x,j)=>`<li class="${j===lv[i].L?"cur":j<lv[i].L?"done":""}"><b>Level ${j+1}${j===lv[i].L?" · you are here":""}</b>${x}</li>`).join("")}</ol></div>`).join("");
-const st=streak(),tot=Object.values(S.days).reduce((a,v)=>a+sum(v),0),td=sum(t);
-document.getElementById("sToday").textContent=td+"/4";
-document.getElementById("sStreak").textContent=st;
-document.getElementById("sTotal").textContent=tot;
-document.getElementById("sSug").textContent=sf();
-{const n=Math.min(30,sf());document.getElementById("chT").textContent=n>=30?"Done!":n+" / 30";document.getElementById("chB").style.width=(n/30*100)+"%";document.getElementById("ch").classList.toggle("ok",n>=30)}
-const hs=i=>{let n=0,d=new Date(now);if(!day(key(d))[i])d.setDate(d.getDate()-1);while(day(key(d))[i]){n++;d.setDate(d.getDate()-1)}return n};
-const best=H.map((h,i)=>({n:h.n,v:hs(i)})).sort((a,b)=>b.v-a.v)[0];
-const TI=[{d:7,n:"7 days",c:40},{d:14,n:"14 days",c:100},{d:21,n:"21 days",c:150},{d:30,n:"1 month",c:250},{d:90,n:"3 months",c:500},{d:180,n:"6 months",c:1000},{d:365,n:"12 months",c:1e9}];
-const ks=Object.keys(S.days).sort(),earn=TI.map(()=>0);
-if(ks.length){H.forEach((h,i)=>{let run=0;for(let d=new Date(ks[0]+"T12:00");key(d)<=tk;d.setDate(d.getDate()+1)){if(day(key(d))[i]){run++;const t=TI.findIndex(x=>x.d===run);if(t>=0)earn[t]++;else if(run>30&&run%7===0)earn[0]++}else run=0}})}
-const W=S.wish||[],open=W.map((w,i)=>({...w,i})).filter(w=>!w.got);
-const left=TI.map((t,j)=>Math.max(0,earn[j]-W.filter(w=>w.got&&w.tier===j).length));
-const pickFor=j=>{const lo=j?TI[j-1].c:0,hi=TI[j].c;return open.filter(w=>w.p>lo&&w.p<=hi).sort((a,b)=>a.p-b.p)[0]||open.filter(w=>w.p<=hi).sort((a,b)=>b.p-a.p)[0]};
-const tot2=left.reduce((a,b)=>a+b,0);
-document.getElementById("wal").textContent=tot2;document.getElementById("walE").textContent=tot2?"ready to claim: "+TI.map((t,j)=>left[j]?left[j]+"× "+t.n:"").filter(Boolean).join(", "):"Keep a run going to earn one.";
-const ready=TI.map((t,j)=>j).reverse().find(j=>left[j]>0&&pickFor(j));
-const nxt=TI.findIndex(t=>t.d>best.v);
-document.getElementById("pick").innerHTML=!open.length?'<h3>Add a few wishes</h3><p>Cheap ones go to 7-day runs, pricier ones to longer runs, your dream wish to 12 months.</p>':
-ready!=null?(w=>`<h3>You've earned: ${esc(w.t)}</h3><p>${TI[ready].n} in a row. Picked for you from your list.</p><button class="btn x" data-buy="${w.i}" data-tier="${ready}" type="button">I got it</button>`)(pickFor(ready)):
-nxt>=0&&pickFor(nxt)?`<h3>Next up: ${esc(pickFor(nxt).t)}</h3><p>At ${TI[nxt].n} in a row. Best run now: ${best.n}, ${best.v} day${best.v===1?"":"s"}.</p>`:'<h3>Add a wish for your next milestone</h3><p>Nothing on your list fits it yet.</p>';
-document.getElementById("wl").innerHTML=W.map((w,i)=>`<li${w.got?' style="opacity:.5;text-decoration:line-through"':""}><span>${esc(w.t)}</span><em>€${w.p}</em><button class="btn x" data-del="${i}" type="button" aria-label="Remove">✕</button></li>`).join("");
-const L=[{h:"Daily",p:"All 4 stamps today",v:td,m:4,in:1}].concat(TI.map((t,j)=>{const w=pickFor(j);return{h:t.n+" in a row",p:(w?w.t+" · €"+w.p:"Add a wish up to "+(t.c<1e9?"€"+t.c:"any price")),v:best.v,m:t.d}}));
-R.innerHTML=L.map(l=>{const ok=l.v>=l.m;return`<div class="r${ok?" ok":""}"><span class="tag">${ok?"Reached":Math.min(l.v,l.m)+" / "+l.m}</span><h3>${l.h}</h3>${l.in?`<input class="tx" id="rw0" data-i="0" value="${esc(S.rw[0])}" aria-label="Daily reward">`:`<p>${esc(l.p)}</p>`}<div class="bar" style="margin-top:10px"><span style="width:${Math.min(100,l.v/l.m*100)}%"></span></div></div>`}).join("");
-}
-G.addEventListener("click",e=>{const b=e.target.closest(".cell");if(!b)return;const k=b.dataset.k,t=day(k).slice();t[+b.dataset.i]^=1;S.days[k]=t;save();render()});
-T.addEventListener("click",e=>{const b=e.target.closest(".hb");if(!b)return;const t=day(tk).slice();t[+b.dataset.i]^=1;S.days[tk]=t;save();render()});
-R.addEventListener("change",e=>{if(e.target.dataset.i!=null){S.rw[+e.target.dataset.i]=e.target.value;save()}});
-document.getElementById("wf").addEventListener("submit",e=>{e.preventDefault();const t=document.getElementById("wt").value.trim(),pr=Math.round(+document.getElementById("wp").value);if(!t||!(pr>0))return;(S.wish=S.wish||[]).push({t,p:pr});document.getElementById("wt").value="";document.getElementById("wp").value="";save();render()});
-document.querySelector("aside").addEventListener("click",e=>{const d=e.target.closest("[data-del]"),b=e.target.closest("[data-buy]");if(d){S.wish.splice(+d.dataset.del,1);save();render()}if(b){const w=S.wish[+b.dataset.buy];w.got=1;w.tier=+b.dataset.tier;save();render()}});
-document.getElementById("prev").addEventListener("click",()=>{off++;render()});document.getElementById("next").addEventListener("click",()=>{if(off>0){off--;render()}});
-document.getElementById("reset").addEventListener("click",()=>{delete S.days[tk];save();render()});
-const M=document.getElementById("msg");
-document.getElementById("exp").addEventListener("click",async()=>{const txt=JSON.stringify(S),name="stamps-backup-"+tk+".json",file=new File([txt],name,{type:"application/json"});
-try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Stamps backup"});M.textContent="Backup shared.";return}}catch(e){if(e.name==="AbortError")return}
-const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);M.textContent="Backup saved as "+name+"."});
-const F=document.getElementById("impF");
-document.getElementById("imp").addEventListener("click",()=>F.click());
-F.addEventListener("change",async()=>{const f=F.files[0];F.value="";if(!f)return;try{const v=JSON.parse(await f.text());if(!v||typeof v.days!=="object")throw 0;
-if(!confirm("Replace everything on this device with the backup?"))return;S=Object.assign({days:{},rw:S.rw},v);save();render();M.textContent="Backup loaded."}catch(e){M.textContent="That file isn't a stamps backup."}});
-const tick=()=>{const n=new Date();if(key(n)!==tk){now=n;tk=key(n);off=0;render()}};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});setInterval(tick,6e4);
-render();
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-}
-</script>
+<dialog id="dlg"><form id="hf" method="dialog">
+<h2 id="hfT">Add a habit</h2>
+<label>Name<input class="tx" id="fN" required maxlength="30" placeholder="e.g. Read"></label>
+<label>Goal for each level<small>One per line. You start on the first and move up after 7 days in a row.</small><textarea class="tx" id="fL" rows="4" required placeholder="10 pages&#10;20 pages&#10;A chapter"></textarea></label>
+<fieldset><legend>Days</legend><div class="dw" id="fD"></div></fieldset>
+<label>Time <small>(optional, for your calendar)</small><input class="tx" id="fTm" type="time"></label>
+<label>Minutes<input class="tx" id="fDu" type="number" inputmode="numeric" min="5" step="5" value="15"></label>
+<div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
+</form></dialog>
+<script src="app.js"></script>
 </body>
 </html>
