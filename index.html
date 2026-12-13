@@ -137,7 +137,9 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </ul>
 <h2 style="margin-top:22px">Claude morning plan</h2>
 <p class="rules" style="padding:0;margin:0">Each morning Claude sends you today's habits. The app shares your habit list, levels and times with it (not your wishes or stamps) through your GitHub repo.</p>
-<div id="ghOff"><label class="rules" style="padding:0;display:grid;gap:4px;margin-top:8px">GitHub token for her-habits-and-more<input class="tx" id="ghT" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn" id="ghC" type="button">Connect</button></div>
+<div id="ghOff"><p class="rules" style="padding:0;margin:8px 0 0"><b>Not connected.</b> It needs a GitHub key, made once:</p>
+<ol class="rules" style="margin-top:6px"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › new fine-grained token</a>.</li><li>Name it "Stamps app", Expiration "No expiration" (or 1 year).</li><li>Repository access › Only select repositories › <b>her-habits-and-more</b>.</li><li>Permissions › Repository permissions › <b>Contents › Read and write</b>.</li><li>Generate token, copy it, paste it here.</li></ol>
+<label class="rules" style="padding:0;display:grid;gap:4px;margin-top:8px">Paste the token<input class="tx" id="ghT" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn pri" id="ghC" type="button">Connect</button></div>
 <div id="ghOn" hidden><button class="btn" id="ghS" type="button">Sync now</button> <button class="btn" id="ghX" type="button">Disconnect</button></div>
 <p id="ghM" role="status" class="rules" style="padding:0"></p>
 <h2 style="margin-top:22px">Backup</h2>

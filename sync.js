@@ -14,13 +14,20 @@ const api=(u,o={})=>fetch("https://api.github.com/repos/"+REPO+"/contents/"+PATH
 let busy=false;
 async function sync(force){if(!tok()||busy||!navigator.onLine)return;const body=JSON.stringify(plan(),null,2)+"\n";
   if(!force&&localStorage.getItem(LK)===body)return;busy=true;
-  try{let sha;const g=await api("?ref=main",{cache:"no-store"});if(g.status===401||g.status===403)throw new Error("GitHub refused the token. Check it can write to "+REPO+".");if(g.ok)sha=(await g.json()).sha;
+  try{let sha;const g=await api("?ref=main",{cache:"no-store"});if(g.status===401||g.status===403){throw new Error("GitHub refused the token. Check it can write to "+REPO+".")}if(g.ok)sha=(await g.json()).sha;
     const r=await api("",{method:"PUT",body:JSON.stringify({message:"Update habit plan from the app",content:b64(body),sha,branch:"main"})});
     if(!r.ok)throw new Error("Couldn't save the plan ("+r.status+").");
     localStorage.setItem(LK,body);M.textContent="Plan shared with Claude "+new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+".";}
   catch(e){M.textContent=e.message||"Couldn't reach GitHub; will try again later."}finally{busy=false}}
-function ui(){const on=!!tok();$("ghOff").hidden=on;$("ghOn").hidden=!on;if(!on&&!M.textContent)M.textContent="Not connected yet."}
-$("ghC").addEventListener("click",()=>{const t=$("ghT").value.trim();if(!t)return;localStorage.setItem(TK,t);$("ghT").value="";localStorage.removeItem(LK);ui();M.textContent="Connecting…";sync(true)});
+function ui(){const on=!!tok();$("ghOff").hidden=on;$("ghOn").hidden=!on;if(on&&!M.textContent)M.textContent="Connected ✓ Your habit list is shared with Claude."}
+$("ghC").addEventListener("click",async()=>{const t=$("ghT").value.trim();if(!t){M.textContent="Paste the token first.";$("ghT").focus();return}
+  M.textContent="Checking the token…";
+  try{const r=await fetch("https://api.github.com/repos/"+REPO,{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},cache:"no-store"});
+    if(r.status===401){M.textContent="GitHub says this token isn't valid. Copy the whole token (it starts with github_pat_) and try again.";return}
+    if(!r.ok){M.textContent="This token can't see her-habits-and-more. Under Repository access, pick Only select repositories › her-habits-and-more.";return}
+    const j=await r.json();if(j.permissions&&!j.permissions.push){M.textContent="The token can read but not write. Set Permissions › Contents to Read and write.";return}}
+  catch(e){M.textContent="Couldn't reach GitHub. Check your internet and try again.";return}
+  localStorage.setItem(TK,t);$("ghT").value="";localStorage.removeItem(LK);ui();await sync(true);if(/Plan shared/.test(M.textContent))M.textContent="Connected ✓ "+M.textContent});
 $("ghS").addEventListener("click",()=>sync(true));
 $("ghX").addEventListener("click",()=>{localStorage.removeItem(TK);localStorage.removeItem(LK);M.textContent="Disconnected.";ui()});
 addEventListener("stamps:habit",()=>sync());
