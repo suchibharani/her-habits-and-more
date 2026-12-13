@@ -22,7 +22,8 @@ function migrate(v){
 let S;try{S=migrate(JSON.parse(localStorage.getItem(K)))}catch(e){S=migrate(null)}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const got=(k,h)=>!!(S.days[k]&&S.days[k][h.id]);
-const setGot=(k,h,on)=>{const o={...(S.days[k]||{})};if(on)o[h.id]=1;else delete o[h.id];if(Object.keys(o).length)S.days[k]=o;else delete S.days[k]};
+const setGot=(k,h,on)=>{const o={...(S.days[k]||{})};if(on)o[h.id]=1;else delete o[h.id];if(Object.keys(o).length)S.days[k]=o;else delete S.days[k];
+  if(k===tk){const t=S.t||(S.t={});if(on){const n=new Date();(t[k]=t[k]||{})[h.id]=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")}else if(t[k])delete t[k][h.id]}};
 const H=id=>S.habits.find(h=>h.id===id);
 if(!S.seeded){const h=H("nosugar");if(h)for(let d=new Date(2026,11,1);key(d)<tk;d.setDate(d.getDate()+1))setGot(key(d),h,1);S.seeded=1}
 if(!S.v3){const h=H("german");if(h)setGot("2026-12-09",h,1);S.v3=1}
@@ -38,7 +39,7 @@ function walk(h,cb){let run=0;for(let d=parse(startKey());key(d)<=tk;d.setDate(d
 function lvl(h){let L=0;const max=h.L.length-1;const run=walk(h,(t,r)=>{if(t==="hit"){if(r%7===0&&L<max)L++}else if(r>0)L=Math.max(0,L-1)});return{L,run}}
 const need=n=>n<=2?n:Math.ceil(n*.75);
 function streak(){let n=0;const d=new Date(now);const dues=k=>S.habits.filter(h=>due(h,k));
-  const ok=k=>{const ds=dues(k);return ds.length&&ds.filter(h=>got(k,h)).length>=need(ds.length)};
+  const ok=k=>{const ds=dues(k);return ds.length&&(ds.filter(h=>got(k,h)).length>=need(ds.length)||(S.shieldDays||[]).includes(k))};
   if(!ok(key(d)))d.setDate(d.getDate()-1);const first=startKey();
   while(key(d)>=first){const k=key(d);if(!dues(k).length){d.setDate(d.getDate()-1);continue}if(!ok(k))break;n++;d.setDate(d.getDate()-1)}return n}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -132,7 +133,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});s
 const route=()=>{const h=location.hash,on=h==="#settings"||h==="#wishes";$("set").hidden=h!=="#settings";$("wishes").hidden=h!=="#wishes";document.querySelector("header").hidden=on;document.querySelector("main").hidden=on;scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 document.querySelectorAll(".setp .back").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(history.length>1&&location.hash)history.back();else location.hash=""}));
-window.Stamps={get S(){return S},get tk(){return tk},save,render,H,lvl,walk,due,live,dowTxt,got,startKey,key,parse,need};
+window.Stamps={streak,get S(){return S},get tk(){return tk},save,render,H,lvl,walk,due,live,dowTxt,got,startKey,key,parse,need};
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

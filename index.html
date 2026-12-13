@@ -17,6 +17,12 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#12122a);--card:light-dark(#ffffff,#1c1c3a);--ink:light-dark(#17163a,#f1eefc);--mut:light-dark(#5c5a7a,#a9a6c8);--line:light-dark(#e4e0f0,#2e2d55);--ind:#3b2fb8;--h0:#0f9b8e;--h1:#c2185b;--h2:#d49b0a;--h3:#1f9d55}
 [hidden]{display:none!important}
+.quests{display:grid;gap:8px}.qc{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:none;color:inherit;font:inherit;text-align:left;width:100%}
+.qc small{display:block;color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}.qc b{font-weight:600}.qi{font-size:26px;flex:none}
+.qc.done{border-color:var(--h3);background:color-mix(in srgb,var(--h3) 10%,transparent)}.qc.dim{opacity:.7}
+.qc.chest{border-color:var(--h2);background:color-mix(in srgb,var(--h2) 18%,transparent);cursor:pointer;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+.hearts{font-size:13px;margin-top:4px;letter-spacing:1px}.hearts span{opacity:.6}
 .rules a{color:inherit;font-weight:600}
 #toast:empty{visibility:hidden}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -107,18 +113,20 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 @keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:70;transition:transform .35s;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){.bar span,.xpb span,#toast{transition:none}.hb.pop .st,.xpf,.pet,.pet.hop{animation:none}.cf{display:none}}
+@media(prefers-reduced-motion:reduce){.bar span,.xpb span,#toast{transition:none}.hb.pop .st,.xpf,.pet,.pet.hop,.qc.chest{animation:none}.cf{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
 <h1 id="title" class="vh">Stamps</h1><div class="bar1"><a href="#settings" class="gear" aria-label="Settings" title="Settings">⚙︎</a><p id="date"></p></div>
-<div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><small id="petX"></small></div></div>
+<div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><small id="petX"></small><div class="hearts" id="hearts" aria-label="Pip's hearts"></div></div></div>
 <div class="hud" id="hud"></div>
 </header>
 <main>
 <section class="panel">
-<h2>Today</h2>
+<h2>Quests</h2>
+<div class="quests" id="quests"></div>
+<h2 style="margin-top:22px">Today</h2>
 <div class="today" id="today"></div>
 <div class="wk"><button type="button" class="btn" id="prev">← Earlier</button><span id="wkL"></span><button type="button" class="btn" id="next">Later →</button></div>
 <div class="grid" id="grid"></div>
@@ -191,9 +199,10 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=12"></script>
-<script src="sync.js?v=12"></script>
-<script src="pet.js?v=12"></script>
-<script src="game.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script src="sync.js?v=13"></script>
+<script src="pet.js?v=13"></script>
+<script src="quests.js?v=13"></script>
+<script src="game.js?v=13"></script>
 </body>
 </html>

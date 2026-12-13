@@ -11,7 +11,7 @@ function stats(){const S=X.S,tk=X.tk;let stamps=0,perfect=0,ups=0,bestRun=0,perf
     stamps+=done.length;if(due.length&&due.every(h=>X.got(k,h))){perfect++;perfRun++;bestPerf=Math.max(bestPerf,perfRun)}else if(due.length&&k<tk)perfRun=0}
   S.habits.forEach(h=>{let L=0;const max=h.L.length-1;X.walk(h,(t,r)=>{bestRun=Math.max(bestRun,r);if(t==="hit"&&r%7===0&&L<max){L++;ups++}else if(t==="miss"&&r>0)L=Math.max(0,L-1)})});
   const wishes=(S.wish||[]).filter(w=>w.got).length,sug=X.H("nosugar")?X.walk(X.H("nosugar")):0;
-  const xp=stamps*XP.stamp+perfect*XP.perfect+ups*XP.levelUp+wishes*XP.wish;
+  const xp=stamps*XP.stamp+perfect*XP.perfect+ups*XP.levelUp+wishes*XP.wish+Quests.xp();
   let lv=1,rest=xp;while(rest>=need(lv)){rest-=need(lv);lv++}
   return{stamps,perfect,ups,bestRun,bestPerf,wishes,sug,xp,lv,rest,next:need(lv),habits:S.habits.length,retired:S.habits.filter(h=>h.ret).length}}
 const BADGES=[
@@ -36,13 +36,13 @@ $("today").addEventListener("click",e=>{const b=e.target.closest(".hb");if(!b)re
 function draw(){const s=stats();
   const p=Math.round(s.rest/s.next*100),title=TITLES[Math.min(TITLES.length-1,Math.floor((s.lv-1)/2))];
   const dueT=X.live().filter(h=>X.due(h,X.tk)),left=dueT.filter(h=>!X.got(X.tk,h)).length;
-  const mood=!dueT.length?"rest":left===dueT.length?"sleepy":left?"some":"joy";
-  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;
-  if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=Pet.say(mood);
+  const hrt=Quests.hearts();const mood=!dueT.length?"rest":left===dueT.length?(hrt<=2?"sad":"sleepy"):left?"some":"joy";
+  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML="❤️".repeat(hrt)+"<span>"+"🤍".repeat(5-hrt)+"</span>";$("hearts").title=hrt+" of 5 hearts";
+  if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=(left&&new Date().getHours()>=18)?`${left} to go and the day is nearly done. Quick one now?`:Pet.say(mood);
   $("pet").innerHTML=Pet.svg(s.lv,moodK)+`<b class="pl">${s.lv}</b>`;$("petN").textContent=pn;
   const nx=Pet.next(s.lv);$("petX").textContent=nx?"Next look at "+nx:"Fully grown!";
   $("hud").innerHTML=`<div class="xp"><b>Level ${s.lv} · ${title}</b><div class="xpb"><span style="width:${p}%"></span></div><small>${s.rest} / ${s.next} XP to level ${s.lv+1}</small></div>`+
-    `<div class="chips"><span class="chip">🔥 ${$("sStreak").textContent} day streak</span><span class="chip">${left?`🎯 ${left} to a perfect day`:dueT.length?"⭐ Perfect day!":"😌 Rest day"}</span></div>`;
+    `<div class="chips"><span class="chip">🔥 ${$("sStreak").textContent} day streak</span><span class="chip" title="Streak shields: each one saves your streak on a missed day">🛡️ ${X.S.shields||0}</span><span class="chip">${left?`🎯 ${left} to a perfect day`:dueT.length?"⭐ Perfect day!":"😌 Rest day"}</span></div>`;
   const got=BADGES.map(b=>b[2](s));$("bdC").textContent=got.filter(Boolean).length+" / "+BADGES.length;
   $("bd").innerHTML=BADGES.map((b,i)=>`<li class="${got[i]?"on":""}" title="${b[1]}"><i>${b[0]}</i>${b[1]}</li>`).join("");
   // Toasts and effects only for changes made now, never on first load.
@@ -57,5 +57,7 @@ function draw(){const s=stats();
   pend=null;s.mood=mood;last=s}
 $("pet").addEventListener("click",()=>{const e=$("pet");e.classList.remove("hop");void e.offsetWidth;e.classList.add("hop");$("say").textContent=Pet.say(last&&last.mood||"some");buzz(15)});
 $("petN").addEventListener("click",()=>{const n=prompt("Name your character",X.S.pet||"Pip");if(n&&n.trim()){X.S.pet=n.trim().slice(0,16);X.save();draw()}});
+document.body.addEventListener("click",e=>{if(!e.target.closest("#chestB"))return;const pr=Quests.openChest();if(!pr)return;X.render();confetti();buzz([30,50,30,50,80]);toast(pr.xp>=100?"💎 Jackpot! +100 XP":"🎁 +"+pr.xp+" XP"+(pr.shield?" and a 🛡️ streak shield!":""))});
+const sh=Quests.autoShield();if(sh)setTimeout(()=>{X.render();toast("🛡️ A shield saved your streak for yesterday!")},800);
 addEventListener("stamps:render",draw);draw();
 }
