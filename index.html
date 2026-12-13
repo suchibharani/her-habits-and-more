@@ -69,13 +69,32 @@ dialog{border:0;border-radius:18px;padding:22px;background:var(--card);color:var
 textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;margin-bottom:4px}
 .dw{display:flex;gap:4px;flex-wrap:wrap}.dw label{display:block!important}.dw input{position:absolute;opacity:0}.dw span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);font-weight:600;cursor:pointer}.dw input:checked+span{background:var(--ind);border-color:var(--ind);color:#fff}.dw input:focus-visible+span{outline:3px solid var(--ind);outline-offset:2px}
 .fa{display:flex;gap:8px;justify-content:flex-end}.fa .btn{margin:0}.btn.pri{background:var(--ind);border-color:var(--ind);color:#fff}
-@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+.hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.lvb{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:conic-gradient(#ffd34d calc(var(--p)*1%),#ffffff33 0);flex:none}
+.lvb b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ind);font:800 20px/1 Sora,sans-serif}
+.hud .xp{flex:1;min-width:150px}.hud .xp b{font:700 15px Sora,sans-serif;display:block}.hud .xp small{opacity:.85;font-size:13px}
+.xpb{height:8px;border-radius:4px;background:#ffffff33;margin:4px 0;overflow:hidden}.xpb span{display:block;height:100%;background:#ffd34d;transition:width .6s}
+.chip{background:#ffffff22;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.bd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));gap:8px}
+.bd li{text-align:center;font-size:12px;line-height:1.25;color:var(--mut);border:1.5px solid var(--line);border-radius:12px;padding:8px 4px}
+.bd li i{display:block;font-style:normal;font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.35}
+.bd li.on{color:var(--ink);border-color:var(--h2);background:color-mix(in srgb,var(--h2) 12%,transparent)}.bd li.on i{filter:none;opacity:1}
+.hb.pop .st{animation:stamp .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(6deg);opacity:1}100%{transform:none}}
+.xpf{position:fixed;font:800 18px Sora,sans-serif;color:var(--h2);pointer-events:none;animation:xpf 1s ease-out forwards;z-index:50;text-shadow:0 1px 0 #0003}
+@keyframes xpf{to{transform:translateY(-50px);opacity:0}}
+.cf{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;z-index:60;animation:cf linear forwards}
+@keyframes cf{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;z-index:70;transition:transform .35s;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.bar span,.xpb span,#toast{transition:none}.hb.pop .st,.xpf{animation:none}.cf{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
 <h1 id="title">Four stamps a day</h1>
 <p id="date"></p>
+<div class="hud" id="hud"></div>
 </header>
 <main>
 <section class="panel">
@@ -85,6 +104,8 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="grid" id="grid"></div>
 <h2 style="margin-top:24px">Levels</h2>
 <div id="lvls" class="lvls"></div>
+<h2 style="margin-top:24px">Badges <small id="bdC" style="font:600 14px Inter,sans-serif;color:var(--mut)"></small></h2>
+<ul class="bd" id="bd"></ul>
 <h2 style="margin-top:24px">My habits</h2>
 <ul class="hl" id="hl"></ul>
 <button class="btn" id="addH" type="button" style="border-color:var(--ind);color:var(--ink)">+ Add a habit</button>
@@ -136,7 +157,9 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <label>Minutes<input class="tx" id="fDu" type="number" inputmode="numeric" min="5" step="5" value="15"></label>
 <div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
 </form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script src="sync.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
