@@ -86,7 +86,7 @@ const nxt=TI.findIndex(t=>t.d>best.v);
 $("pick").innerHTML=!open.length?'<h3>Add a few wishes</h3><p>Cheap ones go to 7-day runs, pricier ones to longer runs, your dream wish to 12 months.</p>':
 ready!=null?(w=>`<h3>You've earned: ${esc(w.t)}</h3><p>${TI[ready].n} in a row. Picked for you from your list.</p><button class="btn x" data-buy="${w.i}" data-tier="${ready}" type="button">I got it</button>`)(pickFor(ready)):
 nxt>=0&&pickFor(nxt)?`<h3>Next up: ${esc(pickFor(nxt).t)}</h3><p>At ${TI[nxt].n} in a row. Best run now: ${esc(best.n)}, ${best.v} day${best.v===1?"":"s"}.</p>`:'<h3>Add a wish for your next milestone</h3><p>Nothing on your list fits it yet.</p>';
-$("wbtn").textContent="🎁 Wish list"+(ready!=null?" · 1 ready to claim":open.length?" · "+open.length+" wish"+(open.length===1?"":"es"):"");
+$("rwDot").hidden=!(ready!=null);
 $("wl").innerHTML=W.map((w,i)=>`<li${w.got?' style="opacity:.5;text-decoration:line-through"':""}><span>${esc(w.t)}</span><em>€${w.p}</em><button class="btn x" data-del="${i}" type="button" aria-label="Remove">✕</button></li>`).join("");
 const L=[{h:"Daily · all planned stamps",v:td,m:Math.max(1,dueT.length),in:1}].concat(TI.map((t,j)=>{const w=pickFor(j);return{h:t.n+" in a row",p:w?w.t+" · €"+w.p:"Add a wish up to "+(t.c<1e9?"€"+t.c:"any price"),v:best.v,m:t.d}}));
 R.innerHTML=L.map(l=>{const ok=l.v>=l.m;return`<div class="r${ok?" ok":""}"><span class="tag">${ok?"Reached":Math.min(l.v,l.m)+" / "+l.m}</span><h3>${l.h}</h3>${l.in?`<input class="tx" id="rw0" data-i="0" value="${esc(S.rw[0])}" aria-label="Daily reward">`:`<p>${esc(l.p)}</p>`}<div class="bar" style="margin-top:10px"><span style="width:${Math.min(100,l.v/l.m*100)}%"></span></div></div>`}).join("");
@@ -130,9 +130,10 @@ IF.addEventListener("change",async()=>{const f=IF.files[0];IF.value="";if(!f)ret
 if(!confirm("Replace everything on this device with the backup?"))return;S=migrate(v);S.seeded=S.v3=1;save();render();M.textContent="Backup loaded."}catch(e){M.textContent="That file isn't a stamps backup."}});
 const tick=()=>{const n=new Date();if(key(n)!==tk){now=n;tk=key(n);off=0;render()}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});setInterval(tick,6e4);
-const route=()=>{const h=location.hash,on=h==="#settings"||h==="#wishes";$("set").hidden=h!=="#settings";$("wishes").hidden=h!=="#wishes";document.querySelector("header").hidden=on;document.querySelector("main").hidden=on;scrollTo(0,0)};
+const VIEWS=["today","progress","rewards","settings"];
+const route=()=>{let v=location.hash.slice(1);if(v==="wishes")v="rewards";if(v==="evoH")v="progress";if(!VIEWS.includes(v))v="today";
+  VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});scrollTo(0,0)};
 addEventListener("hashchange",route);route();
-document.querySelectorAll(".setp .back").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();if(history.length>1&&location.hash)history.back();else location.hash=""}));
 window.Stamps={streak,get S(){return S},get tk(){return tk},save,render,H,lvl,walk,due,live,dowTxt,got,startKey,key,parse,need};
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

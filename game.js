@@ -37,7 +37,7 @@ function draw(){const s=stats();
   const p=Math.round(s.rest/s.next*100),title=TITLES[Math.min(TITLES.length-1,Math.floor((s.lv-1)/2))];
   const dueT=X.live().filter(h=>X.due(h,X.tk)),left=dueT.filter(h=>!X.got(X.tk,h)).length;
   const hrt=Quests.hearts();const mood=!dueT.length?"rest":left===dueT.length?(hrt<=2?"sad":"sleepy"):left?"some":"joy";
-  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML="❤️".repeat(hrt)+"<span>"+"🤍".repeat(5-hrt)+"</span>";$("hearts").title=hrt+" of 5 hearts";
+  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML="❤️".repeat(hrt)+"<span>"+"🤍".repeat(5-hrt)+"</span>";$("hearts").setAttribute("aria-label",hrt+" of 5 hearts");
   if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=(left&&new Date().getHours()>=18)?`${left} to go and the day is nearly done. Quick one now?`:Pet.say(mood);
   $("pet").innerHTML=Pet.svg(s.lv,moodK)+`<b class="pl">${s.lv}</b>`;$("petN").textContent=pn;
   $("evo").innerHTML=Pet.STAGES.map(([l,n],i)=>{const nx2=Pet.STAGES[i+1],cur=s.lv>=l&&(!nx2||s.lv<nx2[0]),lock=s.lv<l;return`<li class="${lock?"lock":""}${cur?" cur":""}"><div class="pic">${Pet.svg(l,lock?"some":"joy")}</div><b>${lock?"???":n}</b>Level ${l}${cur?"<br>you are here":""}</li>`}).join("");

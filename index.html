@@ -17,6 +17,25 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#12122a);--card:light-dark(#ffffff,#1c1c3a);--ink:light-dark(#17163a,#f1eefc);--mut:light-dark(#5c5a7a,#a9a6c8);--line:light-dark(#e4e0f0,#2e2d55);--ind:#3b2fb8;--h0:#0f9b8e;--h1:#c2185b;--h2:#d49b0a;--h3:#1f9d55}
 [hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#17163a;padding:10px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:40}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;min-height:60px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;position:relative}
+.tabs a span{font-size:22px;line-height:1.1}.tabs a[aria-current=page]{color:var(--ink)}.tabs a[aria-current=page]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--ind)}
+.tabs a:focus-visible{outline:3px solid var(--ind);outline-offset:-3px}
+.tabs .dot{position:absolute;top:8px;left:58%;width:10px;height:10px;border-radius:50%;background:var(--h1)}
+.top{padding-bottom:72px!important}.pet{width:92px!important;height:92px!important}.pet .pl{min-width:26px!important;height:26px!important;font-size:14px!important}
+.bub{padding:8px 12px!important}.bub p{font-size:14px!important}.hearts{font-size:12px}
+.hud{margin-top:10px!important;gap:8px 12px!important}.hud .xp b{font-size:18px!important}.xpb{height:8px!important}
+.chip{font-size:13px!important;padding:5px 10px!important}.chips{gap:6px!important}
+.grid{grid-template-columns:4.6em repeat(7,minmax(0,1fr))!important}@media(min-width:500px){.grid{grid-template-columns:7em repeat(7,minmax(0,1fr))!important}}
+.pn{padding:8px 4px!important;margin:-8px -4px!important}
+main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;max-width:720px!important;gap:16px!important}
+.hint{font-size:14px;color:var(--mut);margin:10px 0 0}
+#bdC{font:600 14px Inter,sans-serif;color:var(--mut)}
+.bd li,.evo li{font-size:13px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+
 .quests{display:grid;gap:8px}.qc{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:none;color:inherit;font:inherit;text-align:left;width:100%}
 .qc small{display:block;color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}.qc b{font-weight:600}.qi{font-size:26px;flex:none}
 .qc.done{border-color:var(--h3);background:color-mix(in srgb,var(--h3) 10%,transparent)}.qc.dim{opacity:.7}
@@ -123,50 +142,57 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </style>
 </head>
 <body>
+<a class="skip" href="#today">Skip to today's stamps</a>
+<div id="v-today" class="view">
 <header class="top">
-<h1 id="title" class="vh">Stamps</h1><div class="bar1"><a href="#settings" class="gear" aria-label="Settings" title="Settings">⚙︎</a><p id="date"></p></div>
-<div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><a href="#evoH" class="px" id="petX"></a><div class="hearts" id="hearts" aria-label="Pip's hearts"></div></div></div>
+<h1 id="title" class="vh">Stamps</h1><div class="bar1"><p id="date"></p></div>
+<div class="hero"><button type="button" class="pet" id="pet" aria-label="Pip, your character. Tap to say hi."></button><div class="bub" aria-live="polite"><button type="button" class="pn" id="petN" aria-label="Rename your character"></button><p id="say"></p><div class="hearts" id="hearts" role="img"></div></div></div>
 <div class="hud" id="hud"></div>
 </header>
 <main>
-<section class="panel">
-<h2>Quests</h2>
-<div class="quests" id="quests"></div>
-<h2 style="margin-top:22px">Today</h2>
+<section class="panel" aria-labelledby="tH">
+<h2 id="tH">Today's stamps</h2>
 <div class="today" id="today"></div>
-<div class="wk"><button type="button" class="btn" id="prev">← Earlier</button><span id="wkL"></span><button type="button" class="btn" id="next">Later →</button></div>
+</section>
+<section class="panel" aria-labelledby="qH">
+<h2 id="qH">Quests</h2>
+<div class="quests" id="quests"></div>
+</section>
+<section class="panel" aria-labelledby="wH">
+<h2 id="wH">This week</h2>
+<div class="wk"><button type="button" class="btn" id="prev" aria-label="Earlier week">← Earlier</button><span id="wkL" aria-live="polite"></span><button type="button" class="btn" id="next" aria-label="Later week">Later →</button></div>
 <div class="grid" id="grid"></div>
-<h2 style="margin-top:24px">Levels</h2>
-<div id="lvls" class="lvls"></div>
-<h2 style="margin-top:24px">Badges <small id="bdC" style="font:600 14px Inter,sans-serif;color:var(--mut)"></small></h2>
-<ul class="bd" id="bd"></ul>
-<h2 style="margin-top:24px" id="evoH">Pip's evolution</h2>
-<ol class="evo" id="evo"></ol>
-<div class="score">
+<p class="hint">Forgot a day? Tap its circle to stamp it.</p>
+</section>
+</main>
+</div>
+<div id="v-progress" class="view setp" hidden>
+<div class="sbar"><h2>Progress</h2></div>
+<section class="panel"><h2>Stats</h2><div class="score">
 <div><strong id="sToday">0/4</strong>today</div>
 <div><strong id="sStreak">0</strong><span id="sStreakL">day streak</span></div>
 <div id="sSugW"><strong id="sSug">0</strong>days sugar-free</div>
 <div><strong id="sTotal">0</strong>stamps logged</div>
+</div></section>
+<section class="panel"><h2 id="evoH">Pip's evolution</h2><p class="hint" id="petX"></p><ol class="evo" id="evo"></ol></section>
+<section class="panel"><h2>Habit levels</h2><div id="lvls" class="lvls"></div></section>
+<section class="panel"><h2>Badges <small id="bdC"></small></h2><ul class="bd" id="bd"></ul></section>
 </div>
-</section>
-<aside class="panel">
-<h2>Rewards</h2>
-<div class="r" id="ch" style="border-color:var(--h3);margin-bottom:12px"><span class="tag" id="chT"></span><h3>30 days no sugar</h3><p>1 Dec → 30 Dec 2026</p><div class="bar"><span id="chB" style="background:var(--h3)"></span></div></div>
-<div class="r ok" style="margin-bottom:12px"><h3>Wishes earned</h3><strong id="wal" style="font:800 40px/1.1 Sora,sans-serif;display:block;margin:6px 0"></strong><p id="walE"></p></div>
-<div class="rw" id="rw"></div>
-<a href="#wishes" class="btn wbtn" id="wbtn">🎁 Wish list</a>
-</aside>
-</main>
-<div id="wishes" class="setp" hidden>
-<div class="sbar"><a href="#" class="back" aria-label="Back">← Back</a><h2>Wish list</h2></div>
-<section class="panel">
+<div id="v-rewards" class="view setp" hidden>
+<div class="sbar"><h2>Rewards</h2></div>
+<section class="panel"><h2>Wish list</h2>
 <div class="r" id="pick" style="border-color:var(--h1)"></div>
 <form id="wf" class="wf"><input class="tx" id="wt" placeholder="Something I want" aria-label="Wish"><input class="tx" id="wp" type="number" inputmode="numeric" min="1" step="1" placeholder="€ about" aria-label="Rough price in euros"><button class="btn" type="submit">Add</button></form>
 <ul id="wl" class="wl"></ul>
 </section>
+<section class="panel">
+<div class="r" id="ch" style="border-color:var(--h3);margin-bottom:12px"><span class="tag" id="chT"></span><h3>30 days no sugar</h3><p>1 Dec → 30 Dec 2026</p><div class="bar"><span id="chB" style="background:var(--h3)"></span></div></div>
+<div class="r ok" style="margin-bottom:12px"><h3>Wishes earned</h3><strong id="wal" style="font:800 40px/1.1 Sora,sans-serif;display:block;margin:6px 0"></strong><p id="walE"></p></div>
+<div class="rw" id="rw"></div>
+</section>
 </div>
-<div id="set" class="setp" hidden>
-<div class="sbar"><a href="#" class="back" aria-label="Back">← Back</a><h2>Settings</h2></div>
+<div id="v-settings" class="view setp" hidden>
+<div class="sbar"><h2>Settings</h2></div>
 <section class="panel"><h2>My habits</h2>
 <ul class="hl" id="hl"></ul>
 <button class="btn" id="addH" type="button" style="border-color:var(--ind);color:var(--ink)">+ Add a habit</button>
@@ -197,6 +223,12 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </ul>
 </section>
 </div>
+<nav class="tabs" aria-label="Main">
+<a href="#today" data-v="today"><span aria-hidden="true">✅</span>Today</a>
+<a href="#progress" data-v="progress"><span aria-hidden="true">📈</span>Progress</a>
+<a href="#rewards" data-v="rewards"><span aria-hidden="true">🎁</span>Rewards<i class="dot" id="rwDot" hidden></i></a>
+<a href="#settings" data-v="settings"><span aria-hidden="true">⚙️</span>Settings</a>
+</nav>
 <dialog id="dlg"><form id="hf" method="dialog">
 <h2 id="hfT">Add a habit</h2>
 <label>Name<input class="tx" id="fN" required maxlength="30" placeholder="e.g. Read"></label>
@@ -207,10 +239,10 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=16"></script>
-<script src="sync.js?v=16"></script>
-<script src="pet.js?v=16"></script>
-<script src="quests.js?v=16"></script>
-<script src="game.js?v=16"></script>
+<script src="app.js?v=18"></script>
+<script src="sync.js?v=18"></script>
+<script src="pet.js?v=18"></script>
+<script src="quests.js?v=18"></script>
+<script src="game.js?v=18"></script>
 </body>
 </html>
