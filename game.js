@@ -36,7 +36,12 @@ $("today").addEventListener("click",e=>{const b=e.target.closest(".hb");if(!b)re
 function draw(){const s=stats();
   const p=Math.round(s.rest/s.next*100),title=TITLES[Math.min(TITLES.length-1,Math.floor((s.lv-1)/2))];
   const dueT=X.live().filter(h=>X.due(h,X.tk)),left=dueT.filter(h=>!X.got(X.tk,h)).length;
-  $("hud").innerHTML=`<div class="lvb" style="--p:${p}" aria-hidden="true"><b>${s.lv}</b></div><div class="xp"><b>Level ${s.lv} · ${title}</b><div class="xpb"><span style="width:${p}%"></span></div><small>${s.rest} / ${s.next} XP to level ${s.lv+1}</small></div>`+
+  const mood=!dueT.length?"rest":left===dueT.length?"sleepy":left?"some":"joy";
+  const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;
+  if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=Pet.say(mood);
+  $("pet").innerHTML=Pet.svg(s.lv,moodK)+`<b class="pl">${s.lv}</b>`;$("petN").textContent=pn;
+  const nx=Pet.next(s.lv);$("petX").textContent=nx?"Next look at "+nx:"Fully grown!";
+  $("hud").innerHTML=`<div class="xp"><b>Level ${s.lv} · ${title}</b><div class="xpb"><span style="width:${p}%"></span></div><small>${s.rest} / ${s.next} XP to level ${s.lv+1}</small></div>`+
     `<div class="chips"><span class="chip">🔥 ${$("sStreak").textContent} day streak</span><span class="chip">${left?`🎯 ${left} to a perfect day`:dueT.length?"⭐ Perfect day!":"😌 Rest day"}</span></div>`;
   const got=BADGES.map(b=>b[2](s));$("bdC").textContent=got.filter(Boolean).length+" / "+BADGES.length;
   $("bd").innerHTML=BADGES.map((b,i)=>`<li class="${got[i]?"on":""}" title="${b[1]}"><i>${b[0]}</i>${b[1]}</li>`).join("");
@@ -49,6 +54,8 @@ function draw(){const s=stats();
     if(pend.on&&dueT.length&&!left){confetti();buzz([40,60,40]);toast("⭐ Perfect day! +"+XP.perfect+" bonus XP")}
     if(s.lv>last.lv){confetti();toast("🎉 Level "+s.lv+": "+title+"!")}}
   if(last&&fresh.length){confetti();toast("🏅 Badge unlocked: "+fresh.map(b=>b[0]+" "+b[1]).join(", "))}
-  pend=null;last=s}
+  pend=null;s.mood=mood;last=s}
+$("pet").addEventListener("click",()=>{const e=$("pet");e.classList.remove("hop");void e.offsetWidth;e.classList.add("hop");$("say").textContent=Pet.say(last&&last.mood||"some");buzz(15)});
+$("petN").addEventListener("click",()=>{const n=prompt("Name your character",X.S.pet||"Pip");if(n&&n.trim()){X.S.pet=n.trim().slice(0,16);X.save();draw()}});
 addEventListener("stamps:render",draw);draw();
 }
