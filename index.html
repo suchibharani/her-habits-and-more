@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Four stamps a day</title>
+<title>Stamps</title>
 <meta name="description" content="A daily habit punch card: tick four habits, watch the week fill in, level up, and earn wishes.">
 <meta name="theme-color" content="#3b2fb8">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,8 +20,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 .top{color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px,env(safe-area-inset-right)) 78px max(5vw,16px,env(safe-area-inset-left));background:radial-gradient(circle at 88% 18%,#ffffff1f 0 46px,transparent 47px),radial-gradient(circle at 74% 70%,#ffffff14 0 30px,transparent 31px),radial-gradient(circle at 12% 110%,#ffd34d33 0 90px,transparent 91px),linear-gradient(135deg,#2a1f9e,#3b2fb8 45%,#6a2fb8)}
-.top .bar1{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.top h1{font:800 13px/1 Inter,sans-serif;letter-spacing:.08em;margin:0;text-transform:uppercase}
+.top .bar1{display:flex;justify-content:flex-end;align-items:center;gap:10px;font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top p{margin:0}
 main{max-width:1180px;margin:-60px auto 40px;padding:0 max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.panel{padding:18px 14px}}
@@ -93,7 +93,7 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 </head>
 <body>
 <header class="top">
-<div class="bar1"><h1 id="title">Four stamps a day</h1><p id="date"></p></div>
+<h1 id="title" class="vh">Stamps</h1><div class="bar1"><p id="date"></p></div>
 <div class="hud" id="hud"></div>
 </header>
 <main>
