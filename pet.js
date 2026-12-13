@@ -27,5 +27,6 @@ function svg(lv,mood){
   <ellipse cx="${50-rx*.6}" cy="${cy+3}" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/><ellipse cx="${50+rx*.6}" cy="${cy+3}" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>
   ${acc}${eyes}${mouth}${spark}</svg>`}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-return{svg,say:m=>pick(SAY[m]),next:lv=>lv<2?"Level 2: a sprout":lv<4?"Level 4: a scarf":lv<6?"Level 6: a headband":lv<10?"Level 10: a crown":null};
+const STAGES=[[1,"Baby"],[2,"Sprout"],[4,"Scarf"],[6,"Hero"],[10,"Crowned"]];
+return{STAGES,svg,say:m=>pick(SAY[m]),next:lv=>lv<2?"Level 2: a sprout":lv<4?"Level 4: a scarf":lv<6?"Level 6: a headband":lv<10?"Level 10: a crown":null};
 })();

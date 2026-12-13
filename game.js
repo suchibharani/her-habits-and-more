@@ -40,6 +40,7 @@ function draw(){const s=stats();
   const S0=X.S,pn=S0.pet||"Pip",moodK=mood==="rest"?"some":mood;Quests.render();$("hearts").innerHTML="❤️".repeat(hrt)+"<span>"+"🤍".repeat(5-hrt)+"</span>";$("hearts").title=hrt+" of 5 hearts";
   if(!last||last.mood!==mood||!$("say").textContent)$("say").textContent=(left&&new Date().getHours()>=18)?`${left} to go and the day is nearly done. Quick one now?`:Pet.say(mood);
   $("pet").innerHTML=Pet.svg(s.lv,moodK)+`<b class="pl">${s.lv}</b>`;$("petN").textContent=pn;
+  $("evo").innerHTML=Pet.STAGES.map(([l,n],i)=>{const nx2=Pet.STAGES[i+1],cur=s.lv>=l&&(!nx2||s.lv<nx2[0]),lock=s.lv<l;return`<li class="${lock?"lock":""}${cur?" cur":""}"><div class="pic">${Pet.svg(l,lock?"some":"joy")}</div><b>${lock?"???":n}</b>Level ${l}${cur?"<br>you are here":""}</li>`}).join("");
   const nx=Pet.next(s.lv);$("petX").textContent=nx?"Next look at "+nx:"Fully grown!";
   $("hud").innerHTML=`<div class="xp"><b>Level ${s.lv} · ${title}</b><div class="xpb"><span style="width:${p}%"></span></div><small>${s.rest} / ${s.next} XP to level ${s.lv+1}</small></div>`+
     `<div class="chips"><span class="chip">🔥 ${$("sStreak").textContent} day streak</span><span class="chip" title="Streak shields: each one saves your streak on a missed day">🛡️ ${X.S.shields||0}</span><span class="chip">${left?`🎯 ${left} to a perfect day`:dueT.length?"⭐ Perfect day!":"😌 Rest day"}</span></div>`;

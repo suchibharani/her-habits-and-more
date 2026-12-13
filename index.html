@@ -22,6 +22,12 @@
 .qc.done{border-color:var(--h3);background:color-mix(in srgb,var(--h3) 10%,transparent)}.qc.dim{opacity:.7}
 .qc.chest{border-color:var(--h2);background:color-mix(in srgb,var(--h2) 18%,transparent);cursor:pointer;animation:wig 1.6s ease-in-out infinite}
 @keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+.evo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;counter-reset:none}
+.evo li{text-align:center;font-size:12px;line-height:1.25;color:var(--mut);border:1.5px solid var(--line);border-radius:12px;padding:6px 2px 8px}
+.evo .pic{background:linear-gradient(#3b2fb8,#5a2fb8);border-radius:9px;margin:0 2px}
+.evo li svg{width:100%;aspect-ratio:1;display:block}.evo li b{display:block;color:var(--ink);font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.evo li.lock .pic svg{filter:brightness(0);opacity:.35}.evo li.cur{border-color:var(--h2);box-shadow:0 0 0 2px var(--h2)}
+.px{display:block;color:#5c5a7a;font-size:12px;margin-top:4px;text-decoration:underline dotted}
 .hearts{font-size:13px;margin-top:4px;letter-spacing:1px}.hearts span{opacity:.6}
 .rules a{color:inherit;font-weight:600}
 #toast:empty{visibility:hidden}
@@ -119,7 +125,7 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <body>
 <header class="top">
 <h1 id="title" class="vh">Stamps</h1><div class="bar1"><a href="#settings" class="gear" aria-label="Settings" title="Settings">⚙︎</a><p id="date"></p></div>
-<div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><small id="petX"></small><div class="hearts" id="hearts" aria-label="Pip's hearts"></div></div></div>
+<div class="hero"><button type="button" class="pet" id="pet" aria-label="Your character. Tap to say hi."></button><div class="bub"><button type="button" class="pn" id="petN" title="Rename"></button><p id="say"></p><a href="#evoH" class="px" id="petX"></a><div class="hearts" id="hearts" aria-label="Pip's hearts"></div></div></div>
 <div class="hud" id="hud"></div>
 </header>
 <main>
@@ -134,6 +140,8 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div id="lvls" class="lvls"></div>
 <h2 style="margin-top:24px">Badges <small id="bdC" style="font:600 14px Inter,sans-serif;color:var(--mut)"></small></h2>
 <ul class="bd" id="bd"></ul>
+<h2 style="margin-top:24px" id="evoH">Pip's evolution</h2>
+<ol class="evo" id="evo"></ol>
 <div class="score">
 <div><strong id="sToday">0/4</strong>today</div>
 <div><strong id="sStreak">0</strong><span id="sStreakL">day streak</span></div>
@@ -199,10 +207,10 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
 </form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=13"></script>
-<script src="sync.js?v=13"></script>
-<script src="pet.js?v=13"></script>
-<script src="quests.js?v=13"></script>
-<script src="game.js?v=13"></script>
+<script src="app.js?v=16"></script>
+<script src="sync.js?v=16"></script>
+<script src="pet.js?v=16"></script>
+<script src="quests.js?v=16"></script>
+<script src="game.js?v=16"></script>
 </body>
 </html>
