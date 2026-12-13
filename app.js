@@ -130,7 +130,7 @@ IF.addEventListener("change",async()=>{const f=IF.files[0];IF.value="";if(!f)ret
 if(!confirm("Replace everything on this device with the backup?"))return;S=migrate(v);S.seeded=S.v3=1;save();render();M.textContent="Backup loaded."}catch(e){M.textContent="That file isn't a stamps backup."}});
 const tick=()=>{const n=new Date();if(key(n)!==tk){now=n;tk=key(n);off=0;render()}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});setInterval(tick,6e4);
-window.Stamps={get S(){return S},save,render,H};
+window.Stamps={get S(){return S},get tk(){return tk},save,render,H,lvl,walk,due,live,dowTxt};
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }

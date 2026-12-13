@@ -114,6 +114,11 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <li>No food treats; they fight the health and no-sugar goals.</li>
 <li>Reward names are examples; tap to make them yours.</li>
 </ul>
+<h2 style="margin-top:22px">Claude morning plan</h2>
+<p class="rules" style="padding:0;margin:0">Each morning Claude sends you today's habits. The app shares your habit list, levels and times with it (not your wishes or stamps) through your GitHub repo.</p>
+<div id="ghOff"><label class="rules" style="padding:0;display:grid;gap:4px;margin-top:8px">GitHub token for her-habits-and-more<input class="tx" id="ghT" type="password" autocomplete="off" placeholder="github_pat_…"></label><button class="btn" id="ghC" type="button">Connect</button></div>
+<div id="ghOn" hidden><button class="btn" id="ghS" type="button">Sync now</button> <button class="btn" id="ghX" type="button">Disconnect</button></div>
+<p id="ghM" role="status" class="rules" style="padding:0"></p>
 <h2 style="margin-top:22px">Backup</h2>
 <p class="rules" style="padding:0;margin:0">Your stamps live only on this device. Save a backup now and then, and load it on a new phone.</p>
 <div class="bk"><button class="btn" id="exp" type="button">Save backup</button><button class="btn" id="imp" type="button">Load backup</button></div>
@@ -132,5 +137,6 @@ textarea.tx{resize:vertical;font:15px/1.4 Inter,sans-serif}fieldset{border:0;pad
 <div class="fa"><button class="btn" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn pri" id="fOk" value="ok" type="submit">Save</button></div>
 </form></dialog>
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>
