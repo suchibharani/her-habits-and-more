@@ -19,8 +19,8 @@
       "levels": 4,
       "goal": "10 min: walk, yoga or Pilates",
       "nextGoal": "20 min: walk, yoga or Pilates",
-      "currentRunDays": 0,
-      "daysToNextLevel": 7
+      "currentRunDays": 1,
+      "daysToNextLevel": 6
     },
     {
       "name": "German",
